@@ -8,8 +8,8 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "tsc --skipLibCheck || true && electron .",
     "sign-dev": "evs-vmp sign-pkg node_modules/electron/dist",
-    "make:linux": "tsc && electron-builder -l --x64 --linux deb",
-    "make:linux-arm64": "tsc && electron-builder -l --arm64 --linux deb",
+    "make:linux": "tsc && electron-builder -l --x64 --linux AppImage",
+    "make:linux-arm64": "tsc && electron-builder -l --arm64 --linux AppImage",
     "make:windows": "tsc && electron-builder --w --x64",
     "make:mac": "tsc && electron-builder --m --arm64"
   },
