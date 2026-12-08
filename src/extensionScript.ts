@@ -1,4 +1,5 @@
 let interval: NodeJS.Timeout;
+let scrollInterval: NodeJS.Timeout;
 let timeout: NodeJS.Timeout;
 let isHidden = false;
 let expanded = false;
@@ -70,14 +71,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (venmo) {
             venmo.style.left = expanded ? "20rem" : "6.5rem";
         }
-        // if (venmoMessage) {
-        //     venmoMessage.style.left = expanded ? "20rem" : "6.5rem";
-        // }
-        // if (venmoMessage && !scrollInterval) {
-        //     scrollInterval = setInterval(() => {
-        //         console.log(venmoMessage.getBoundingClientRect().left);
-        //     }, 100);
-        // }
+        if (venmoMessage) {
+            venmoMessage.style.left = expanded ? "20rem" : "6.5rem";
+        }
+        if (venmoMessage && !scrollInterval) {
+            scrollInterval = setInterval(() => {
+                console.log(venmoMessage.getBoundingClientRect().left);
+            }, 100);
+        }
 
     }, 200)
 });
