@@ -9,6 +9,33 @@ const swapButtons = additionalArgs.includes("--swap-buttons");
 
 const previous: Record<number, boolean[]> = {};
 
+function setTrustedInnerHTML(element: HTMLElement, html: string) {
+    const trustedTypes = (window as any).trustedTypes;
+    if (trustedTypes?.createPolicy) {
+        const policyName = "youtube-smarttv-emu";
+        let policy = (window as any).__ytsmarttvPolicy;
+        if (!policy) {
+            try {
+                policy = trustedTypes.createPolicy(policyName, {
+                    createHTML: (value: string) => value,
+                });
+            } catch {
+                try {
+                    policy = trustedTypes.defaultPolicy;
+                } catch {
+                    policy = undefined;
+                }
+            }
+            (window as any).__ytsmarttvPolicy = policy;
+        }
+        if (policy?.createHTML) {
+            element.innerHTML = policy.createHTML(html) as unknown as string;
+            return;
+        }
+    }
+    element.innerHTML = html;
+}
+
 function typeKey(key, down: boolean) {
     const target = document.querySelector('input') || document;
     console.log(key);
@@ -117,11 +144,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const container = document.getElementById("container");
         const venmo = document.getElementById("venmo");
         const venmoMessage = document.getElementById("venmo-message");
-        const sidebar = document.getElementsByClassName("ytlr-guide-response__container")[0] as HTMLElement | undefined;
-        const expanded = !!sidebar && sidebar.getElementsByClassName("zylon-focus").length > 0;
+        const sidebar = (document.querySelector("ytlr-guide-response") ||
+            document.getElementsByClassName("ytlr-guide-response__container")[0]) as HTMLElement | null;
+        const expanded = !!sidebar && (sidebar.classList.contains("zylon-focus") || sidebar.getElementsByClassName("zylon-focus").length > 0);
         if (document.body.classList[0] === "WEB_PAGE_TYPE_ACCOUNTS" && !venmo && container) {
             const qrDiv = document.createElement("div");
-            qrDiv.innerHTML = qrcode;
+            setTrustedInnerHTML(qrDiv, qrcode);
             qrDiv.id = "venmo";
             // div.style.backgroundColor = "#ff0000";
             qrDiv.style.position = "absolute";
@@ -132,7 +160,7 @@ document.addEventListener('DOMContentLoaded', () => {
             qrDiv.style.zIndex = "1000";
 
             const logoDiv = document.createElement("div");
-            logoDiv.innerHTML = venmoLogo;
+            setTrustedInnerHTML(logoDiv, venmoLogo);
             logoDiv.style.marginTop = "-.4rem";
             qrDiv.appendChild(logoDiv);
 
@@ -150,7 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
             messageDiv.style.left = "10rem";
             messageDiv.style.overflow = "hidden";
             const innerDiv = document.createElement("div");
-            innerDiv.innerHTML = `Written by Garrett Corbin x https://jgarrettcorbin.com | If you like my application and find it useful, please help an independent developer out.`
+            setTrustedInnerHTML(innerDiv, `Written by Garrett Corbin x https://jgarrettcorbin.com | If you like my application and find it useful, please help an independent developer out.`);
             innerDiv.style.position = "absolute";
             innerDiv.style.left = "0";
             innerDiv.style.top = "0";
@@ -176,10 +204,10 @@ document.addEventListener('DOMContentLoaded', () => {
             clearInterval(interval);
         }
         if (venmo) {
-            venmo.style.left = expanded ? "20rem" : "6.5rem";
+            venmo.style.left = expanded ? "20rem" : "10rem";
         }
         if (venmoMessage) {
-            venmoMessage.style.left = expanded ? "20rem" : "6.5rem";
+            // venmoMessage.style.left = expanded ? "20rem" : "10rem";
         }
         if (venmoMessage && !scrollInterval) {
             scrollInterval = setInterval(() => {
