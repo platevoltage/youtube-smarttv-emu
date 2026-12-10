@@ -2,6 +2,7 @@ import { app, BrowserWindow, ipcMain } from 'electron';
 import * as path from 'path';
 // import robot from "robotjs";
 
+
 // You have to pass the filename of `widevinecdmadapter` here, it is
 // * `widevinecdmadapter.plugin` on macOS,
 // * `libwidevinecdmadapter.so` on Linux,
@@ -13,7 +14,7 @@ import * as path from 'path';
 
 
 const args = process.argv.slice(2); // Skip first two args
-const customUrl = args[0];
+const customUrl = args.find((arg) => !arg.startsWith("--"));
 console.log('CLI Arguments:', args);
 
 

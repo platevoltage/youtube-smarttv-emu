@@ -117,9 +117,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const container = document.getElementById("container");
         const venmo = document.getElementById("venmo");
         const venmoMessage = document.getElementById("venmo-message");
-        const sidebar = (document.getElementsByClassName("ytlr-guide-response__container")[0]);
-        const expanded = sidebar.getElementsByClassName("zylon-focus").length > 0;
-        if (document.body.classList[0] === "WEB_PAGE_TYPE_ACCOUNTS" && !venmo) {
+        const sidebar = document.getElementsByClassName("ytlr-guide-response__container")[0] as HTMLElement | undefined;
+        const expanded = !!sidebar && sidebar.getElementsByClassName("zylon-focus").length > 0;
+        if (document.body.classList[0] === "WEB_PAGE_TYPE_ACCOUNTS" && !venmo && container) {
             const qrDiv = document.createElement("div");
             qrDiv.innerHTML = qrcode;
             qrDiv.id = "venmo";
